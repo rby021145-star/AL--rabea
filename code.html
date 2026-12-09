@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الربيع | تفاصيل المنتج والمتجر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --primary: #2d5a4c;
+      --primary-dark: #1f4137;
+      --accent: #c98a63;
+      --text: #1f2421;
+      --muted: #6b726e;
+      --border: #e6e4dd;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(31, 36, 33, 0.06);
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .brand span {
+      color: var(--accent);
+    }
+    nav {
+      display: flex;
+      gap: 1.5rem;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    nav a:hover {
+      color: var(--primary);
+    }
+    .cart-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.6rem 1.1rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .cart-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+    .cart-badge {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.8rem;
+      padding: 0.1rem 0.55rem;
+      border-radius: 999px;
+    }
+    /* Hero */
+    .hero {
+      max-width: 1200px;
+      margin: 1.5rem auto;
+      padding: 0 1.25rem;
+    }
+    .hero-box {
+      background: linear-gradient(125deg, #2d5a4c 0%, #3d7362 60%, #a87150 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 3.5rem 2rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .hero-box h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+    }
+    .hero-box p {
+      max-width: 600px;
+      margin: 0 auto 1.75rem;
+      font-size: 1.05rem;
+      opacity: 0.95;
+    }
+    .hero-cta {
+      display: inline-block;
+      background: #fff;
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+      padding: 0.75rem 1.8rem;
+      border-radius: 999px;
+      transition: transform 0.2s;
+    }
+    .hero-cta:hover {
+      transform: scale(1.03);
+    }
+    /* Sections & Filter */
+    main {
+      max-width: 1200px;
+      margin: 2.5rem auto 4rem;
+      padding: 0 1.25rem;
+    }
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+    .section-header h2 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    /* Products Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(31, 36, 33, 0.1);
+    }
+    .card-img-wrap {
+      height: 220px;
+      background: #f2efe9;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .card:hover .card-img-wrap img {
+      transform: scale(1.05);
+    }
+    .card-tag {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      z-index: 2;
+    }
+    .card-body {
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .price {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .add-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.5rem 0.95rem;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .add-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Product Details Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 20, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+    .modal-overlay.open {
+      display: flex;
+    }
+    .product-modal {
+      background: var(--surface);
+      border-radius: 20px;
+      max-width: 880px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      position: relative;
+      animation: modalSlide 0.25s ease-out;
+    }
+    @keyframes modalSlide {
+      from { opacity: 0; transform: scale(0.96) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-close-btn {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      z-index: 10;
+      background: rgba(255,255,255,0.9);
+      border: 1px solid var(--border);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+    .modal-close-btn:hover {
+      background: #f0eee6;
+    }
+    .modal-gallery {
+      background: #f4f2ec;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .modal-main-img {
+      width: 100%;
+      max-height: 380px;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+    .modal-info {
+      padding: 2rem 2rem 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+    .modal-badge {
+      display: inline-block;
+      align-self: flex-start;
+      background: rgba(45, 90, 76, 0.1);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+    }
+    .modal-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--text);
+    }
+    .modal-rating {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      color: #d97706;
+      font-weight: 700;
+    }
+    .modal-rating span {
+      color: var(--muted);
+      font-weight: 400;
+      font-size: 0.85rem;
+    }
+    .modal-price-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+    .modal-price {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .modal-old-price {
+      font-size: 1.1rem;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+    .modal-desc {
+      font-size: 0.95rem;
+      color: #4a524e;
+      line-height: 1.65;
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+    }
+    /* Options (Colors & Sizes) */
+    .option-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .option-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .color-list {
+      display: flex;
+      gap: 0.6rem;
+    }
+    .color-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px var(--border);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .color-dot.active {
+      transform: scale(1.15);
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+    .size-list {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .size-btn {
+      padding: 0.35rem 0.85rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .size-btn.active, .size-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #fff;
+    }
+    .qty-action-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+    .modal-qty-controls {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.2rem;
+      background: var(--bg);
+    }
+    .modal-qty-btn {
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: transparent;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+    }
+    .modal-qty-btn:hover {
+      color: var(--primary);
+    }
+    .modal-qty-val {
+      width: 36px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .modal-add-cart {
+      flex: 1;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.85rem 1.25rem;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .modal-add-cart:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+    .modal-features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    .modal-feature-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .modal-feature-item span {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Cart Drawer */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 100;
+      display: none;
+    }
+    .overlay.open {
+      display: block;
+    }
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: -420px;
+      max-width: 100%;
+      width: 400px;
+      height: 100vh;
+      background: var(--surface);
+      z-index: 110;
+      box-shadow: 8px 0 30px rgba(0, 0, 0, 0.15);
+      display: flex;
+      flex-direction: column;
+      transition: left 0.28s ease;
+    }
+    .drawer.open {
+      left: 0;
+    }
+    .drawer-header {
+      padding: 1.25rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .drawer-header h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .drawer-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .empty-cart {
+      text-align: center;
+      color: var(--muted);
+      margin-top: 3rem;
+    }
+    .cart-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .cart-item-thumb {
+      width: 50px;
+      height: 50px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #f2efe9;
+    }
+    .cart-item-info {
+      flex: 1;
+    }
+    .cart-item-info h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+    .cart-item-info span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .drawer-footer {
+      padding: 1.25rem;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+    .checkout-btn {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.8rem;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .checkout-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .product-modal {
+        grid-template-columns: 1fr;
+      }
+      .modal-gallery {
+        padding: 1.2rem;
+      }
+      .modal-info {
+        padding: 1.25rem;
+      }
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">الربيع<span>.</span></a>
+      <nav>
+        <a onclick="setFilter('all')">الكل</a>
+        <a onclick="setFilter('men')">رجالي</a>
+        <a onclick="setFilter('women')">نسائي</a>
+        <a onclick="setFilter('kids')">أطفال</a>
+      </nav>
+      <button class="cart-btn" onclick="toggleCart(true)">
+        <span>السلة</span>
+        <span class="cart-badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-box">
+      <h1>أناقة تتجدد مع الربيع</h1>
+      <p>اكتشف أحدث تشكيلات الملابس الرجالية والنسائية والأطفال بخامات مريحة وتصاميم عصرية تناسب كل يوم.</p>
+      <a href="#products" class="hero-cta">تسوّق التشكيلة</a>
+    </div>
+  </section>
+
+  <main id="products">
+    <div class="section-header">
+      <h2>المنتجات المختارة</h2>
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all" onclick="setFilter('all')">الكل</button>
+        <button class="filter-btn" data-filter="men" onclick="setFilter('men')">رجالي</button>
+        <button class="filter-btn" data-filter="women" onclick="setFilter('women')">نسائي</button>
+        <button class="filter-btn" data-filter="kids" onclick="setFilter('kids')">أطفال</button>
+      </div>
+    </div>
+    <div class="grid" id="productsGrid"></div>
+  </main>
+
+  <!-- Product Details Modal -->
+  <div class="modal-overlay" id="productModalOverlay" onclick="closeProductModal(event)">
+    <div class="product-modal" id="productModalCard">
+      <button class="modal-close-btn" onclick="closeProductModalDirect()">✕</button>
+      <div class="modal-gallery">
+        <img id="modalImg" src="" alt="صورة المنتج" class="modal-main-img" />
+      </div>
+      <div class="modal-info">
+        <div class="modal-badge" id="modalCategory">رجالي</div>
+        <h3 class="modal-title" id="modalTitle">اسم المنتج</h3>
+        <div class="modal-rating">
+          ★ ★ ★ ★ ★ <span id="modalRatingText">4.9 (128 تقييم)</span>
+        </div>
+        <div class="modal-price-wrap">
+          <span class="modal-price" id="modalPrice">650 ج.م</span>
+          <span class="modal-old-price" id="modalOldPrice">850 ج.م</span>
+        </div>
+        <p class="modal-desc" id="modalDesc">وصف المنتج بالتفصيل والخامات المستخدمة...</p>
+
+        <!-- Color selection -->
+        <div class="option-group">
+          <label class="option-label">اللون المتاح:</label>
+          <div class="color-list" id="modalColorList"></div>
+        </div>
+
+        <!-- Size selection -->
+        <div class="option-group">
+          <label class="option-label">المقاس:</label>
+          <div class="size-list" id="modalSizeList"></div>
+        </div>
+
+        <!-- Qty and Add to Cart -->
+        <div class="qty-action-row">
+          <div class="modal-qty-controls">
+            <button class="modal-qty-btn" onclick="adjustModalQty(-1)">-</button>
+            <span class="modal-qty-val" id="modalQtyVal">1</span>
+            <button class="modal-qty-btn" onclick="adjustModalQty(1)">+</button>
+          </div>
+          <button class="modal-add-cart" onclick="addModalProductToCart()">
+            <span>أضف إلى السلة</span>
+          </button>
+        </div>
+
+        <!-- Quality badges -->
+        <div class="modal-features">
+          <div class="modal-feature-item">
+            <span>قطن 100% طبيعي</span>
+            <small>لطيف وناعم</small>
+          </div>
+          <div class="modal-feature-item">
+            <span>شحن سريع</span>
+            <small>خلال 24-48 ساعة</small>
+          </div>
+          <div class="modal-feature-item">
+            <span>استبدال واسترجاع</span>
+            <small>مجاناً خلال 14 يوم</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="overlay" id="overlay" onclick="toggleCart(false)"></div>
+  <aside class="drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <h3>سلة التسوق</h3>
+      <button class="close-btn" onclick="toggleCart(false)">✕</button>
+    </div>
+    <div class="drawer-items" id="cartItems"></div>
+    <div class="drawer-footer">
+      <div class="total-row">
+        <span>الإجمالي</span>
+        <span id="cartTotal">0 ج.م</span>
+      </div>
+      <button class="checkout-btn" onclick="checkout()">إتمام الطلب</button>
+    </div>
+  </aside>
+
+  <footer>
+    جميع الحقوق محفوظة © متجر الربيع للأزياء
+  </footer>
+
+  <script>
+    const products = [
+      {
+        id: 1,
+        name: "قميص قطني كلاسيك",
+        category: "men",
+        categoryLabel: "رجالي",
+        price: 650,
+        oldPrice: 850,
+        img: "https://lh3.googleusercontent.com/aida/ALJJyrDzEYuLBr461UK5x0Mklosbky-ByMyt_rFerrr4Tr3ulUwCC-Gg9Fow5B86Pbv_gJawgMuFprmDMHxSQglLqfWYPs5pZsPbzTES93JRPc9qqtQtv-LQ1YQZAcXxhMQBtZ5CaUUQAuHLzGJIy6Bx-u3TAJLJE-A2GbCGEEJnAmfe6_wjo26hWaRMTrVnNZ1HN_qnWjT_r45mttRuF-kK97nV5srDp_MyAKoTHZu9k3bO",
+        rating: "4.9 (142 تقييم)",
+        desc: "قميص مصمم من أجود خيوط القطن المصري الطبيعي 100% فائق النعومة، بقصة مريحة وأنيقة تناسب الإطلالات اليومية وأوقات العمل والاجتماعات.",
+        sizes: ["S", "M", "L", "XL", "XXL"],
+        colors: ["#9dc3e6", "#ffffff", "#2d5a4c"]
+      },
+      {
+        id: 2,
+        name: "جاكيت خفيف للربيع",
+        category: "men",
+        categoryLabel: "رجالي",
+        price: 1150,
+        oldPrice: 1450,
+        img: "https://lh3.googleusercontent.com/aida/ALJJyrDna6qFXCktjJJoo9PHQYunKuc57WABshnXdwfPiCgNaGtwJc77Xagl6rh4U-UMUuu3NamXHzI0R42aLk3J4o5ZlIbC0Fe2lV9DwSAG78V-ZZ9gYBV8S9IheG8TNcnAUSpvoOGhqS91wDI5Xj-bLi0ZjP6_ruvonnNpxkR0ehRfOdI3erA_fTLACDOg4cXCf-_3Kk7NIlBlKbnyH18JBovmmy00ooWdGin5LO2CHONP",
+        rating: "4.8 (89 تقييم)",
+        desc: "جاكيت ربيعي عصري خفيف الوزن ومقاوم للنسيم المعتدل، بقصة مريحة وسحاب معدني انسيابي، مع بطانة داخلية ناعمة وجيوب عملية.",
+        sizes: ["M", "L", "XL", "XXL"],
+        colors: ["#7a8f7c", "#34495e", "#d5cbb8"]
+      },
+      {
+        id: 3,
+        name: "فستان ناعم متوسط الطول",
+        category: "women",
+        categoryLabel: "نسائي",
+        price: 980,
+        oldPrice: 1200,
+        img: "https://lh3.googleusercontent.com/aida/ALJJyrBeFCOVyMf3mo2yo618BOoB2WTNtaakuVsFVWyOu73RVUzTAnOHHrbPuYjWQnTvVVdQghNgIk9uviNz3sFfwJhRLv9WtdjkxNjzrLCdtvM4F1iZBOCv0U_06djfDR4mp3bBBBWe-qj6iPpNBVdbbi_hEzqaSBIjQunmudCof_nsYILhf7n0hIgFc96bRyQQtLWnXIjJQExlo_Mv7vz8SEJd6-64vzjmYa3pVU9me3rj",
+        rating: "5.0 (210 تقييم)",
+        desc: "فستان بتصميم أنثوي راقٍ وخامة شيفون ناعمة منسدلة مع بطانة داخلية قطنية تمنحك إحساساً رائعاً بالخفة والحيوية وأناقة مفعمة بالأنوثة.",
+        sizes: ["S", "M", "L", "XL"],
+        colors: ["#d9a5b3", "#e8d7cf", "#8fa89b"]
+      },
+      {
+        id: 4,
+        name: "كارديجان محبوك أنيق",
+        category: "women",
+        categoryLabel: "نسائي",
+        price: 790,
+        oldPrice: 950,
+        img: "https://lh3.googleusercontent.com/aida/ALJJyrDFeOLgPLIKNWF6vdETWFMnBijQBAWTTttd9oUDa5sTjxK9GShB1XGahSXuZ3GcKLvvD4xneogVGG_6DXsXWDZA9ZgUEWGPDMgZy8kJZBscj071Bnevu3RNY9t6DmKm2nXEkFtVdcFUPtq198kR2IhVG2ArR2cR7FzEIfCEktphwk0531ZVPo99vT8OFRceiWh3xjgjVeIG5N3P7nS-etJJ-l8Lnnbcmfdr6Ow44b1N",
+        rating: "4.7 (76 تقييم)",
+        desc: "كارديجان محبوك بغرز دافئة ومتقنة بأزرار خشبية أنيقة تضفي لمسة كلاسيكية هادئة، قطعة مثالية للتنسيق فوق مختلف أطقم الربيع والخريف.",
+        sizes: ["Free Size", "M", "L"],
+        colors: ["#c1653e", "#e2d1c3", "#3a4a3f"]
+      },
+      {
+        id: 5,
+        name: "طقم أطفال قطني مرح",
+        category: "kids",
+        categoryLabel: "أطفال",
+        price: 520,
+        oldPrice: 650,
+        img: "https://lh3.googleusercontent.com/aida/ALJJyrCgXOQVUeXi57CVv3pfTaSPyWsm7cHNTsg4LFzTDkngtl1AtvJ9VXddREWKBotn4Bldq6bIhXNlDomgvTK4VNtYtMptQP0hy9Uk0PkjDpi3eovjNhd2minZP-E-MFnffZc290DKkF1ZoDjchqYe7c9ZaBbxKN8YRv7D8BzUajOw_5bfNxJSiqzx39uOwDT2_0AlBleh4aECjKiIa-KM_UbWsR1kXLtgBT77tN_-6oGg",
+        rating: "4.9 (165 تقييم)",
+        desc: "طقم صيفي وربيعي مميز مكوّن من تيشيرت قطني ناعم وشورت بخصر مطاطي مريح مع رسومات بهيجة تدوم مع الغسيل وتحمي بشرة طفلك.",
+        sizes: ["2-3 سنوات", "4-5 سنوات", "6-7 سنوات", "8-9 سنوات"],
+        colors: ["#fef08a", "#bae6fd", "#fbcfe8"]
+      },
+      {
+        id: 6,
+        name: "هودي أطفال مريح",
+        category: "kids",
+        categoryLabel: "أطفال",
+        price: 600,
+        oldPrice: 750,
+        img: "https://lh3.googleusercontent.com/aida/ALJJyrDhRrGhPDhncHJ1rnCxePkBQB8PhWe6gqn5aRfVjL3mWip9CZb0FIh6UwQjsb6PIHoQF-KMaaz-ENjlySaR4JiBPSNFPkPJJaU_LTDG5C5NDj0v3UcXdqvM-rOIhpgaQIYRBvij5C8f2s72gKlJf7P7OAMA--7M14LCgUryFiIIQkDa7Q_vjq6eWl46PqicmZjqc8QtahIXhaVLpGffMYhpqUtGfXH_L3lFv7v6kP--",
+        rating: "4.8 (94 تقييم)",
+        desc: "سويت شيرت هودي للأطفال بخامة قطنية مبطنة بنعومة فائقة، مزود بقبعة رأس دافئة وجيب كانغرو أمامي مناسب للأيام الباردة واللعب النشط.",
+        sizes: ["3-4 سنوات", "5-6 سنوات", "7-8 سنوات", "9-10 سنوات"],
+        colors: ["#60a5fa", "#34d399", "#f59e0b"]
+      }
+    ];
+
+    let currentFilter = "all";
+    let cart = [];
+    let currentSelectedProduct = null;
+    let modalSelectedQty = 1;
+    let modalSelectedSize = "";
+    let modalSelectedColor = "";
+
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.filter === filter);
+      });
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid");
+      const filtered = currentFilter === "all"
+        ? products
+        : products.filter(p => p.category === currentFilter);
+
+      grid.innerHTML = filtered.map(p => `
+        <article class="card" onclick="openProductModal(${p.id})">
+          <div class="card-img-wrap">
+            <span class="card-tag">${p.categoryLabel}</span>
+            <img src="${p.img}" alt="${p.name}" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">${p.name}</h3>
+            <p class="card-desc">${p.desc}</p>
+            <div class="card-footer">
+              <span class="price">${p.price} ج.م</span>
+              <button class="add-btn" onclick="event.stopPropagation(); quickAddToCart(${p.id})">أضف للسلة</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openProductModal(id) {
+      const product = products.find(p => p.id === id);
+      if (!product) return;
+      currentSelectedProduct = product;
+      modalSelectedQty = 1;
+      modalSelectedSize = product.sizes[0];
+      modalSelectedColor = product.colors[0];
+
+      document.getElementById("modalImg").src = product.img;
+      document.getElementById("modalImg").alt = product.name;
+      document.getElementById("modalCategory").textContent = product.categoryLabel;
+      document.getElementById("modalTitle").textContent = product.name;
+      document.getElementById("modalRatingText").textContent = product.rating;
+      document.getElementById("modalPrice").textContent = `${product.price} ج.م`;
+      document.getElementById("modalOldPrice").textContent = `${product.oldPrice} ج.م`;
+      document.getElementById("modalDesc").textContent = product.desc;
+      document.getElementById("modalQtyVal").textContent = modalSelectedQty;
+
+      // Render colors
+      const colorContainer = document.getElementById("modalColorList");
+      colorContainer.innerHTML = product.colors.map((c, idx) => `
+        <div class="color-dot ${idx === 0 ? 'active' : ''}" style="background-color: ${c};" onclick="selectModalColor('${c}', this)"></div>
+      `).join("");
+
+      // Render sizes
+      const sizeContainer = document.getElementById("modalSizeList");
+      sizeContainer.innerHTML = product.sizes.map((s, idx) => `
+        <button class="size-btn ${idx === 0 ? 'active' : ''}" onclick="selectModalSize('${s}', this)">${s}</button>
+      `).join("");
+
+      document.getElementById("productModalOverlay").classList.add("open");
+    }
+
+    function closeProductModal(e) {
+      if (e.target.id === "productModalOverlay") {
+        document.getElementById("productModalOverlay").classList.remove("open");
+      }
+    }
+
+    function closeProductModalDirect() {
+      document.getElementById("productModalOverlay").classList.remove("open");
+    }
+
+    function selectModalSize(size, el) {
+      modalSelectedSize = size;
+      document.querySelectorAll(".size-btn").forEach(b => b.classList.remove("active"));
+      el.classList.add("active");
+    }
+
+    function selectModalColor(color, el) {
+      modalSelectedColor = color;
+      document.querySelectorAll(".color-dot").forEach(d => d.classList.remove("active"));
+      el.classList.add("active");
+    }
+
+    function adjustModalQty(delta) {
+      if (modalSelectedQty + delta >= 1) {
+        modalSelectedQty += delta;
+        document.getElementById("modalQtyVal").textContent = modalSelectedQty;
+      }
+    }
+
+    function addModalProductToCart() {
+      if (!currentSelectedProduct) return;
+      const cartItemId = `${currentSelectedProduct.id}-${modalSelectedSize}-${modalSelectedColor}`;
+      const existing = cart.find(i => i.uid === cartItemId);
+      if (existing) {
+        existing.qty += modalSelectedQty;
+      } else {
+        cart.push({
+          uid: cartItemId,
+          id: currentSelectedProduct.id,
+          name: currentSelectedProduct.name,
+          price: currentSelectedProduct.price,
+          img: currentSelectedProduct.img,
+          size: modalSelectedSize,
+          color: modalSelectedColor,
+          qty: modalSelectedQty
+        });
+      }
+      closeProductModalDirect();
+      updateCartUI();
+      toggleCart(true);
+    }
+
+    function quickAddToCart(id) {
+      const product = products.find(p => p.id === id);
+      const cartItemId = `${product.id}-${product.sizes[0]}-${product.colors[0]}`;
+      const existing = cart.find(i => i.uid === cartItemId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          uid: cartItemId,
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          img: product.img,
+          size: product.sizes[0],
+          color: product.colors[0],
+          qty: 1
+        });
+      }
+      updateCartUI();
+      toggleCart(true);
+    }
+
+    function changeQty(uid, delta) {
+      const item = cart.find(i => i.uid === uid);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.uid !== uid);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const countEl = document.getElementById("cartCount");
+      const itemsEl = document.getElementById("cartItems");
+      const totalEl = document.getElementById("cartTotal");
+      const totalCount = cart.reduce((sum, i) => sum + i.qty, 0);
+      const totalPrice = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      countEl.textContent = totalCount;
+      totalEl.textContent = `${totalPrice.toLocaleString("ar-EG")} ج.م`;
+
+      if (cart.length === 0) {
+        itemsEl.innerHTML = `<p class="empty-cart">سلة التسوق فارغة حالياً.</p>`;
+        return;
+      }
+      itemsEl.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <img src="${item.img}" alt="${item.name}" class="cart-item-thumb" />
+          <div class="cart-item-info">
+            <h4>${item.name}</h4>
+            <span>${item.size ? 'مقاس: ' + item.size + ' | ' : ''}${(item.price * item.qty).toLocaleString("ar-EG")} ج.م</span>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="changeQty('${item.uid}', -1)">-</button>
+            <span>${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty('${item.uid}', 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleCart(open) {
+      document.getElementById("overlay").classList.toggle("open", open);
+      document.getElementById("cartDrawer").classList.toggle("open", open);
+    }
+
+    function checkout() {
+      if (cart.length === 0) return;
+      alert("شكراً لتسوقك من متجر الربيع! تم توجيه طلبك بنجاح.");
+      cart = [];
+      updateCartUI();
+      toggleCart(false);
+    }
+
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
